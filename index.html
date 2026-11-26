@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيادة الدكتور محمود الهندي | دمشق</title>
+    <!-- استيراد خط تجوال (Tajawal) من Google Fonts لمظهر عربي عصري ومريح للقراءة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- مكتبة Tailwind CSS للتصميم المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        medical: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-medical-500 selection:text-white">
+
+    <!-- الشريط العلوي (Header / Navbar) -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- شعار واسم العيادة -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div
+                        class="w-11 h-11 rounded-xl bg-medical-600 text-white flex items-center justify-center shadow-md group-hover:bg-medical-700 transition">
+                        <!-- أيقونة طبية -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">عيادة الدكتور محمود
+                            الهندي</h1>
+                        <p class="text-xs text-medical-600 font-medium">دمشق - شارع الباكستان</p>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل للشاشات الكبيرة -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-bold text-slate-600">
+                    <a href="#home" class="hover:text-medical-600 transition">الرئيسية</a>
+                    <a href="#about" class="hover:text-medical-600 transition">عن الطبيب</a>
+                    <a href="#services" class="hover:text-medical-600 transition">الخدمات الطبية</a>
+                    <a href="#booking" class="hover:text-medical-600 transition">احجز موعداً</a>
+                    <a href="#location" class="hover:text-medical-600 transition">الموقع والدوام</a>
+                </nav>
+
+                <!-- زر الاتصال السريع + زر القائمة للهاتف -->
+                <div class="flex items-center gap-3">
+                    <a href="tel:+963114443609"
+                        class="hidden sm:inline-flex items-center gap-2 bg-medical-50 text-medical-700 hover:bg-medical-600 hover:text-white border border-medical-200 px-4 py-2.5 rounded-xl text-sm font-bold transition shadow-sm"
+                        dir="ltr">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                        </svg>
+                        <span>011 444 3609</span>
+                    </a>
+
+                    <!-- زر قائمة الموبايل -->
+                    <button id="mobile-menu-btn" aria-label="القائمة"
+                        class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للهواتف -->
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#home"
+                class="block px-3 py-2.5 rounded-lg text-base font-bold text-slate-700 hover:bg-medical-50 hover:text-medical-700">الرئيسية</a>
+            <a href="#about"
+                class="block px-3 py-2.5 rounded-lg text-base font-bold text-slate-700 hover:bg-medical-50 hover:text-medical-700">عن
+                الطبيب</a>
+            <a href="#services"
+                class="block px-3 py-2.5 rounded-lg text-base font-bold text-slate-700 hover:bg-medical-50 hover:text-medical-700">الخدمات
+                الطبية</a>
+            <a href="#booking"
+                class="block px-3 py-2.5 rounded-lg text-base font-bold text-slate-700 hover:bg-medical-50 hover:text-medical-700">احجز
+                موعداً</a>
+            <a href="#location"
+                class="block px-3 py-2.5 rounded-lg text-base font-bold text-slate-700 hover:bg-medical-50 hover:text-medical-700">الموقع
+                والدوام</a>
+            <div class="pt-2">
+                <a href="tel:+963114443609"
+                    class="flex items-center justify-center gap-2 w-full bg-medical-600 text-white py-3 rounded-xl font-bold shadow">
+                    <span>اتصل بالعيادة: 011 444 3609</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الترحيبي (Hero Section) -->
+    <section id="home"
+        class="relative overflow-hidden bg-gradient-to-b from-medical-50/90 via-white to-slate-50 pt-12 pb-20 lg:pt-20 lg:pb-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <!-- النص الرئيسي والأزرار -->
+                <div class="lg:col-span-7 text-center lg:text-right space-y-6">
+                    <!-- شارة تقييم Google -->
+                    <div
+                        class="inline-flex items-center gap-2 bg-white border border-amber-200/80 px-4 py-1.5 rounded-full shadow-sm">
+                        <span class="flex text-amber-400 text-sm">★★★★★</span>
+                        <span class="text-xs sm:text-sm font-bold text-slate-700">تقييم 5.0 على خرائط Google</span>
+                    </div>
+
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight">
+                        عيادة الدكتور محمود الهندي
+                        <span class="block text-medical-600 mt-2 text-2xl sm:text-3xl lg:text-4xl">رعاية طبية متكاملة في
+                            قلب دمشق</span>
+                    </h2>
+
+                    <!-- التخصص (قابل للتعديل حسب تخصص الدكتور الدقيق) -->
+                    <div
+                        class="bg-white/80 border border-slate-200/80 rounded-2xl p-4 inline-block text-right max-w-xl">
+                        <p class="text-base sm:text-lg font-bold text-slate-800">
+                            الاختصاص: <span class="text-medical-700">طب عام واستشارات طبية متخصصة</span>
+                        </p>
+                        <p class="text-xs text-slate-500 mt-1">
+                            * ملاحظة للنموذج: يمكن تعديل هذا السطر ليعرض التخصص الدقيق والشهادات العلمية للدكتور محمود
+                            الهندي.
+                        </p>
+                    </div>
+
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        نلتزم بتقديم أعلى مستويات الرعاية الصحية والتشخيص الدقيق في بيئة مريحة، مع متابعة حثيثة لحالة كل
+                        مريض لضمان أفضل النتائج العلاجية.
+                    </p>
+
+                    <!-- أزرار الإجراءات (CTAs) -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#booking"
+                            class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-medical-600 hover:bg-medical-700 text-white font-bold text-base shadow-lg shadow-medical-600/25 transition transform hover:-translate-y-0.5 text-center">
+                            احجز موعدك الآن
+                        </a>
+                        <a href="tel:+963114443609"
+                            class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-bold text-base shadow-sm transition flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5 text-medical-600" fill="none" stroke="currentColor" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                            </svg>
+                            <span>اتصل بنا مباشرة</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- بطاقة معلومات سريعة بصرية -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-100 relative">
+                        <div
+                            class="w-20 h-20 rounded-2xl bg-medical-100 text-medical-700 flex items-center justify-center mx-auto mb-6">
+                            <!-- أيقونة سماعة طبيب SVG -->
+                            <svg class="w-11 h-11" fill="none" stroke="currentColor" stroke-width="1.8"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-center text-slate-900 mb-2">معلومات العيادة السريعة</h3>
+                        <p class="text-sm text-center text-slate-500 mb-6">نسعد باستقبالكم وتقديم الرعاية اللازمة</p>
+
+                        <div class="space-y-4 text-sm">
+                            <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50">
+                                <span class="text-medical-600 mt-0.5">📍</span>
+                                <div>
+                                    <p class="font-bold text-slate-800">الموقع</p>
+                                    <p class="text-slate-600">دمشق - قرب شارع الباكستان (G7CR+FVH)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50">
+                                <span class="text-medical-600 mt-0.5">🕒</span>
+                                <div>
+                                    <p class="font-bold text-slate-800">أوقات الدوام</p>
+                                    <p class="text-slate-600">مفتوح يومياً لغاية الساعة 4:00 مساءً</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50">
+                                <span class="text-medical-600 mt-0.5">📞</span>
+                                <div>
+                                    <p class="font-bold text-slate-800">الهاتف الأرضي</p>
+                                    <p class="text-slate-600 font-semibold" dir="ltr">+963 11 444 3609</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم عن الطبيب (About Section) -->
+    <section id="about" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+                class="bg-slate-50 rounded-3xl p-8 sm:p-12 border border-slate-100 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-4 flex justify-center">
+                    <div
+                        class="w-48 h-48 sm:w-56 sm:h-56 rounded-3xl bg-gradient-to-br from-medical-500 to-medical-700 text-white flex flex-col items-center justify-center shadow-lg p-6 text-center">
+                        <!-- أيقونة تمثيلية للطبيب -->
+                        <svg class="w-20 h-20 mb-3 opacity-90" fill="none" stroke="currentColor" stroke-width="1.5"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                        </svg>
+                        <span class="font-bold text-base">د. محمود الهندي</span>
+                        <span class="text-xs text-medical-100 mt-1">دمشق - سوريا</span>
+                    </div>
+                </div>
+                <div class="lg:col-span-8 space-y-4 text-center lg:text-right">
+                    <span class="text-medical-600 font-bold text-sm tracking-wide">نبذة عن العيادة</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">خبرة طبية واهتمام إنساني بكل مراجع
+                    </h3>
+                    <p class="text-slate-600 leading-relaxed text-base sm:text-lg">
+                        تسعى عيادة الدكتور محمود الهندي في دمشق إلى تقديم رعاية صحية شاملة مبنية على أسس علمية حديثة، مع
+                        تخصيص الوقت الكافي للاستماع لشكوى المريض، وشرح خطة العلاج بوضوح وشفافية.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200/60">
+                            <p class="font-extrabold text-medical-600 text-lg">تشخيص دقيق</p>
+                            <p class="text-xs text-slate-500 mt-1">اعتماد أحدث المعايير الطبية</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200/60">
+                            <p class="font-extrabold text-medical-600 text-lg">متابعة مستمرة</p>
+                            <p class="text-xs text-slate-500 mt-1">رعاية ما بعد الزيارة لضمان التعافي</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200/60">
+                            <p class="font-extrabold text-medical-600 text-lg">موقع مركزي</p>
+                            <p class="text-xs text-slate-500 mt-1">سهولة الوصول قرب شارع الباكستان</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات الطبية (Services Section) -->
+    <section id="services" class="py-16 lg:py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-medical-600 font-bold text-sm">ماذا نقدم؟</span>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">الخدمات الطبية في العيادة</h3>
+                <p class="text-slate-600 mt-3 text-sm sm:text-base">مجموعة متكاملة من الخدمات التشخيصية والعلاجية
+                    المصممة لتلبية احتياجاتكم الصحية (يمكن تخصيص هذه القائمة حسب اختصاص الطبيب).</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- خدمة 1 -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm hover:shadow-md border border-slate-100 transition">
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-medical-50 text-medical-600 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                        </svg>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">الفحص السريري الشامل</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">تقييم طبي متكامل للحالة الصحية العامة وتحديد
+                        الفحوصات اللازمة بدقة.</p>
+                </div>
+
+                <!-- خدمة 2 -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm hover:shadow-md border border-slate-100 transition">
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-medical-50 text-medical-600 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
+                        </svg>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">متابعة الحالات المزمنة</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">وضع خطط علاجية منتظمة ومراقبة الاستجابة للأدوية
+                        لضمان استقرار الحالة الصحية.</p>
+                </div>
+
+                <!-- خدمة 3 -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm hover:shadow-md border border-slate-100 transition">
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-medical-50 text-medical-600 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m5.231 13.481L15 17.25m-4.5-15H5.625c-.621 0-1.125.504-1.125 1.125v16.5c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9zm3.75 11.625a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+                        </svg>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">قراءة التحاليل والصور</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">تفسير دقيق للتحاليل المخبرية والتقارير الشعاعية
+                        وتوجيه المريض للخطوة التالية.</p>
+                </div>
+
+                <!-- خدمة 4 -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm hover:shadow-md border border-slate-100 transition">
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-medical-50 text-medical-600 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">الفحوصات الدورية والوقائية</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">الكشف المبكر والوقاية الصحية للحفاظ على جودة
+                        الحياة وتجنب المضاعفات.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم حجز الموعد (Interactive Appointment Booking Section) -->
+    <section id="booking" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+                class="bg-gradient-to-br from-medical-700 to-medical-900 rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-xl">
+                <div class="text-center max-w-xl mx-auto mb-8">
+                    <h3 class="text-2xl sm:text-3xl font-extrabold">اطلب موعدك في العيادة</h3>
+                    <p class="text-medical-100 mt-2 text-sm sm:text-base">املأ البيانات أدناه وسيتواصل معك فريق العيادة
+                        لتأكيد الموعد المناسب لك.</p>
+                </div>
+
+                <!-- نموذج الحجز -->
+                <form id="appointment-form" class="space-y-5 bg-white text-slate-800 p-6 sm:p-8 rounded-2xl shadow-lg">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="patient-name" class="block text-sm font-bold text-slate-700 mb-1.5">الاسم الكامل
+                                *</label>
+                            <input type="text" id="patient-name" required placeholder="مثال: أحمد محمد"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-medical-500 focus:ring-2 focus:ring-medical-500/20 outline-none transition">
+                        </div>
+                        <div>
+                            <label for="patient-phone" class="block text-sm font-bold text-slate-700 mb-1.5">رقم الهاتف
+                                أو الواتساب *</label>
+                            <input type="tel" id="patient-phone" required placeholder="09XX XXX XXX" dir="ltr"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-medical-500 focus:ring-2 focus:ring-medical-500/20 outline-none transition text-right">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="visit-day" class="block text-sm font-bold text-slate-700 mb-1.5">اليوم المفضل
+                                للزيارة</label>
+                            <select id="visit-day"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-medical-500 focus:ring-2 focus:ring-medical-500/20 outline-none transition bg-white">
+                                <option value="أقرب موعد متاح">أقرب موعد متاح</option>
+                                <option value="السبت">السبت</option>
+                                <option value="الأحد">الأحد</option>
+                                <option value="الاثنين">الاثنين</option>
+                                <option value="الثلاثاء">الثلاثاء</option>
+                                <option value="الأربعاء">الأربعاء</option>
+                                <option value="الخميس">الخميس</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="visit-time" class="block text-sm font-bold text-slate-700 mb-1.5">الفترة
+                                المفضلة</label>
+                            <select id="visit-time"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-medical-500 focus:ring-2 focus:ring-medical-500/20 outline-none transition bg-white">
+                                <option value="صباحاً (10:00 - 1:00)">صباحاً (10:00 ص - 1:00 م)</option>
+                                <option value="ظهراً (1:00 - 4:00)">ظهراً (1:00 م - 4:00 م)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="patient-notes" class="block text-sm font-bold text-slate-700 mb-1.5">ملاحظات إضافية
+                            (اختياري)</label>
+                        <textarea id="patient-notes" rows="2" placeholder="اذكر باختصار سبب الزيارة أو أي استفسار..."
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-medical-500 focus:ring-2 focus:ring-medical-500/20 outline-none transition"></textarea>
+                    </div>
+
+                    <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                        <button type="submit"
+                            class="flex-1 bg-medical-600 hover:bg-medical-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition">
+                            إرسال طلب الحجز
+                        </button>
+                        <a href="tel:+963114443609"
+                            class="sm:w-auto text-center bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3.5 px-6 rounded-xl transition">
+                            أو اتصل هاتفياً
+                        </a>
+                    </div>
+
+                    <!-- رسالة تأكيد تفاعلية بدلاً من alert() -->
+                    <div id="booking-confirmation"
+                        class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium">
+                        <div class="flex items-start gap-3">
+                            <span class="text-lg">✅</span>
+                            <div>
+                                <p class="font-bold">تم استلام طلب الموعد بنجاح!</p>
+                                <p id="confirmation-details" class="mt-1 text-emerald-700"></p>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الموقع وأوقات العمل (Location & Working Hours) -->
+    <section id="location" class="py-16 lg:py-24 bg-slate-50 border-t border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-medical-600 font-bold text-sm">كيف تصل إلينا؟</span>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">موقع العيادة وأوقات الدوام</h3>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- تفاصيل العنوان والدوام -->
+                <div
+                    class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-100 flex flex-col justify-between space-y-6">
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                                <span class="text-medical-600">📍</span> العنوان الدقيق
+                            </h4>
+                            <p class="text-slate-600 mt-2 leading-relaxed">
+                                دمشق، سوريا - بالقرب من شارع الباكستان
+                                <br>
+                                <span class="text-sm text-slate-500">بجانب مركز الدكتور محمود العميان، وقرب نقابة
+                                    المهندسين الزراعيين.</span>
+                            </p>
+                            <div
+                                class="mt-2 inline-block bg-slate-100 text-slate-700 text-xs font-mono px-3 py-1 rounded-lg">
+                                Plus Code: G7CR+FVH
+                            </div>
+                        </div>
+
+                        <hr class="border-slate-100">
+
+                        <div>
+                            <h4 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                                <span class="text-medical-600">🕒</span> ساعات العمل
+                            </h4>
+                            <p class="text-slate-600 mt-2">
+                                العيادة مفتوحة وتستقبل المراجعين لغاية الساعة <strong>4:00 مساءً</strong>.
+                            </p>
+                            <p class="text-xs text-slate-500 mt-1">يُفضل الاتصال مسبقاً لتثبيت الموعد وتجنب الانتظار.
+                            </p>
+                        </div>
+
+                        <hr class="border-slate-100">
+
+                        <div>
+                            <h4 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                                <span class="text-medical-600">📞</span> التواصل المباشر
+                            </h4>
+                            <p class="text-slate-700 font-bold text-lg mt-1" dir="ltr">+963 11 444 3609</p>
+                        </div>
+                    </div>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=33.5209889,36.2935173" target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full inline-flex items-center justify-center gap-2 bg-medical-50 hover:bg-medical-600 text-medical-700 hover:text-white border border-medical-200 font-bold py-3.5 px-6 rounded-2xl transition">
+                        <span>فتح الموقع في خرائط Google</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- خريطة Google المدمجة -->
+                <div
+                    class="lg:col-span-7 bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 min-h-[350px] lg:min-h-[420px]">
+                    <iframe title="موقع عيادة الدكتور محمود الهندي على الخريطة"
+                        src="https://maps.google.com/maps?q=33.5209889,36.2935173&hl=ar&z=17&output=embed"
+                        class="w-full h-full border-0 min-h-[350px]" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل (Footer) -->
+    <footer class="bg-slate-900 text-slate-300 py-10">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-right">
+            <div>
+                <p class="text-white font-bold text-lg">عيادة الدكتور محمود الهندي</p>
+                <p class="text-xs text-slate-400 mt-1">دمشق، سوريا - قرب شارع الباكستان | هاتف: 4443609 11 963+</p>
+            </div>
+            <p class="text-xs text-slate-400">
+                © 2026 جميع الحقوق محفوظة - نموذج تصميم مقترح للعيادة.
+            </p>
+        </div>
+    </footer>
+
+    <!-- سكريبت التفاعل (قائمة الهاتف ونموذج الحجز) -->
+    <script>
+        // التحكم بقائمة الهاتف المحمول
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // إغلاق القائمة عند الضغط على أي رابط بداخلها
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // معالجة نموذج طلب الموعد
+        const bookingForm = document.getElementById('appointment-form');
+        const confirmationBox = document.getElementById('booking-confirmation');
+        const confirmationDetails = document.getElementById('confirmation-details');
+
+        bookingForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('patient-name').value.trim();
+            const phone = document.getElementById('patient-phone').value.trim();
+            const day = document.getElementById('visit-day').value;
+            const time = document.getElementById('visit-time').value;
+
+            confirmationDetails.textContent = `شكراً لك ${name}، تم تسجيل طلبك ليوم (${day}) في الفترة (${time}). سنتواصل معك على الرقم (${phone}) لتأكيد الموعد.`;
+            confirmationBox.classList.remove('hidden');
+
+            // إعادة تعيين الحقول بعد الإرسال
+            bookingForm.reset();
+        });
+    </script>
+</body>
+
+</html>
